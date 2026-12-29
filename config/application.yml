@@ -1,6 +1,6 @@
 # Simula en local el archivo que el ConfigMap monta en /config.
 # Spring Boot lee por defecto la carpeta ./config del directorio donde arranca.
-# TODO 1a: agregar la configuración del ambiente local con estas claves:
-#            pagos.ambiente = local
-#            pagos.moneda = USD
-#            pagos.monto-maximo = 1000
+pagos:
+  ambiente: local
+  moneda: USD
+  monto-maximo: 1000

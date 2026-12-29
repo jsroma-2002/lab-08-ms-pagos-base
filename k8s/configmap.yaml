@@ -4,7 +4,12 @@ metadata:
   name: ms-pagos-config
   labels:
     app: ms-pagos
-# TODO 1b: agregar el bloque data con la clave application.yml como texto multilínea ( | ).
-#          Contenido: pagos.ambiente = dev, pagos.moneda = USD, pagos.monto-maximo = 5000
-#          y vault.url = http://host.docker.internal:8200
-#          La api-key y el token NO van aquí: son secretos.
+# La api-key y el token no van aquí: son secretos (Vault y el Secret ms-pagos-vault).
+data:
+  application.yml: |
+    pagos:
+      ambiente: dev
+      moneda: USD
+      monto-maximo: 5000
+    vault:
+      url: http://host.docker.internal:8200
