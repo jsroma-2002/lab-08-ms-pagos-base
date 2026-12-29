@@ -31,7 +31,7 @@ public class PagoService implements ConsultarParametrosUseCase, ConsultarCredenc
     public Credencial consultarCredencial() {
         // TODO 4: pedir la credencial a secretosPort y, si el Optional está vacío,
         //         lanzar SecretoNoEncontradoException (pista: orElseThrow).
-        throw new UnsupportedOperationException("TODO 4: consultar la credencial por el puerto");
+        return secretosPort.obtenerCredencial().orElseThrow(() -> new SecretoNoEncontradoException("No se encontró la credencial en Vault"));
     }
 
     @Override

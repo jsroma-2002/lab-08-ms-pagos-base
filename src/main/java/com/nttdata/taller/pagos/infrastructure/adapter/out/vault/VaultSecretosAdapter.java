@@ -53,7 +53,11 @@ public class VaultSecretosAdapter implements SecretosPort {
         //          (kv-v2 agrega "data" entre el motor y la ruta), con la cabecera
         //          X-Vault-Token y un timeout de 3 segundos.
         //          Pista: HttpRequest.newBuilder(URI.create(...)).header(...).timeout(...).GET().build()
-        throw new UnsupportedOperationException("TODO 5a: construir la petición a Vault");
+        return HttpRequest.newBuilder(URI.create(properties.url() + "/v1/" + properties.motor() + "/data/" + properties.ruta()))
+                .header("X-Vault-Token", properties.token())
+                .timeout(Duration.ofSeconds(3))
+                .GET()
+                .build();
     }
 
     /** Respuesta de kv-v2: { "data": { "data": { "api-key": "..." }, "metadata": { "version": 1 } } } */
@@ -62,7 +66,12 @@ public class VaultSecretosAdapter implements SecretosPort {
         // TODO 5b: si data.data no tiene la key "api-key" (constante KEY), devolver Optional.empty().
         //          Si la tiene, devolver un Optional con la Credencial: valor y metadata.version.
         //          Pista: data.path("data").path(KEY).asText() y data.path("metadata").path("version").asInt()
-        throw new UnsupportedOperationException("TODO 5b: leer la api-key y la versión");
+        JsonNode apiKeyEvent = data.path("data").path(KEY);
+        if (apiKeyEvent.isMissingNode()) {
+            return Optional.empty();
+        }
+        int version = data.path("metadata").path("version").asInt();
+        return Optional.of(new Credencial(apiKeyEvent.asText(), version));
     }
 
     private JsonNode parsear(String json) {

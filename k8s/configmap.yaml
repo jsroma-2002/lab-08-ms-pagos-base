@@ -4,12 +4,12 @@ metadata:
   name: ms-pagos-config
   labels:
     app: ms-pagos
-# La api-key y el token no van aquí: son secretos (Vault y el Secret ms-pagos-vault).
 data:
   application.yml: |
-    pagos:
+    app:
       ambiente: dev
       moneda: USD
       monto-maximo: 5000
+
     vault:
       url: http://host.docker.internal:8200
