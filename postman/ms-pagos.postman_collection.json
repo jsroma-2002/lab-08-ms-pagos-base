@@ -1,0 +1,104 @@
+{
+  "info": {
+    "name": "ms-pagos",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Parametros (ConfigMap)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/pagos/parametros",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "pagos",
+            "parametros"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Credencial (Vault)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/pagos/credencial",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "pagos",
+            "credencial"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3a. Validar pago aprobado",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/pagos/validar",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "pagos",
+            "validar"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"monto\": 250, \"moneda\": \"USD\"}"
+        }
+      }
+    },
+    {
+      "name": "3b. Validar pago rechazado",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/pagos/validar",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "pagos",
+            "validar"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"monto\": 1500, \"moneda\": \"USD\"}"
+        }
+      }
+    }
+  ]
+}

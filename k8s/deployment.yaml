@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ms-pagos
+  labels:
+    app: ms-pagos
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ms-pagos
+  template:
+    metadata:
+      labels:
+        app: ms-pagos
+    spec:
+      containers:
+        - name: ms-pagos
+          image: ms-pagos:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_CONFIG_ADDITIONAL_LOCATION
+              value: file:/config/
+            - name: VAULT_TOKEN              # el token sale de un Secret, nunca del ConfigMap
+              valueFrom:
+                secretKeyRef:
+                  name: ms-pagos-vault
+                  key: token
+          volumeMounts:
+            - name: config
+              mountPath: /config
+              readOnly: true
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+      volumes:
+        - name: config
+          configMap:
+            name: ms-pagos-config

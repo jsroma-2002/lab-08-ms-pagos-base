@@ -1,0 +1,13 @@
+# Valores que viajan DENTRO de la imagen. Lo que cambia por ambiente llega desde el ConfigMap.
+spring:
+  application:
+    name: ms-pagos
+
+server:
+  port: 8080
+
+vault:
+  url: http://localhost:8200
+  token: ${VAULT_TOKEN:}        # nunca se escribe aquí: llega por variable de entorno
+  motor: secret
+  ruta: pagos/ms-pagos
