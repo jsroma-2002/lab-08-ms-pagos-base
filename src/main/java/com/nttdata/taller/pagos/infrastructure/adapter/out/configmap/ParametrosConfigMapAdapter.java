@@ -21,7 +21,6 @@ public class ParametrosConfigMapAdapter implements ParametrosPort {
             throw new ConfiguracionInvalidaException(
                     "Faltan claves en la configuración: pagos.ambiente, pagos.moneda o pagos.monto-maximo");
         }
-        
         return new ParametrosPago(properties.ambiente(), properties.moneda(), properties.montoMaximo());
     }
 }
